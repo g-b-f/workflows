@@ -87,12 +87,15 @@ jobs:
           from os import environ as env
           import sys
           import tomllib
-
+          
           if not env['GITHUB_REF'].startswith('refs/tags/v'):
               print('Not a version tag push, skipping check')
               sys.exit(0)
 
           tag_version = env['GITHUB_REF_NAME'].removeprefix('v')
+          if tag_version == env['GITHUB_REF_NAME']:
+              print('Invalid tag! Did you forget to prefix `v`?')
+              sys.exit(1)
 
           with open('Cargo.toml', 'rb') as f:
               data = tomllib.load(f)
